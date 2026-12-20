@@ -1,0 +1,19 @@
+[package]
+name = "rgogo-cli"
+description = "rgogo command-line MP3 encoder"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "rgogo"
+path = "src/main.rs"
+
+[dependencies]
+rgogo-core.workspace = true
+rgogo-io.workspace = true
+
+[features]
+# Enables the tests that compare with the C version. Those tests and the C
+# sources are not included in this repository.
+upstream-compare = []

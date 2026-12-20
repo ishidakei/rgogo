@@ -1,0 +1,13 @@
+[package]
+name = "rgogo-core"
+description = "MP3 encoder core of rgogo, a Rust port of gogo-no-coda"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+
+[features]
+# Enables the tests that compare with the C version. Those tests and the C
+# sources are not included in this repository.
+upstream-compare = []

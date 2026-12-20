@@ -1,0 +1,129 @@
+# Cases for the output-equivalence tests.
+#
+#   name signal rate channels bits millis -- options of upstream's gogo
+#
+# reference-*.txt hold the hashes of the outputs of the C version for each
+# case, one file for each of its paths. The Rust tests generate
+# the same input (make_pcm16() and make_wav() in tests/common/mod.rs), encode
+# it with rgogo, and compare.
+
+# Defaults (128 kbps joint stereo) on each signal
+default-mix      mix   44100 2 16 2000 --
+default-sweep    sweep 44100 2 16 2000 --
+default-burst    burst 44100 2 16 2000 --
+default-noise    noise 44100 2 16 1500 --
+default-quiet    quiet 44100 2 16 2000 --
+
+# CBR bitrates, MPEG-1
+b32-mix          mix   44100 2 16 1500 -- -b 32
+b64-mix          mix   44100 2 16 1500 -- -b 64
+b96-burst        burst 44100 2 16 1500 -- -b 96
+b112-mix         mix   44100 2 16 1500 -- -b 112
+b160-mix         mix   44100 2 16 1500 -- -b 160
+b192-mix         mix   44100 2 16 1500 -- -b 192
+b192-sweep       sweep 44100 2 16 2000 -- -b 192
+b192-burst       burst 44100 2 16 1500 -- -b 192
+b224-noise       noise 44100 2 16 1500 -- -b 224
+b256-sweep       sweep 44100 2 16 2000 -- -b 256
+b320-mix         mix   44100 2 16 1500 -- -b 320
+b320-noise       noise 44100 2 16 1500 -- -b 320
+b100-mix         mix   44100 2 16 1000 -- -b 100
+
+# Channel modes
+stereo-mix       mix   44100 2 16 1500 -- -m s
+stereo-burst     burst 44100 2 16 1500 -- -m s -b 160
+joint-noise      noise 44100 2 16 1500 -- -m j -b 192
+msstereo-mix     mix   44100 2 16 1500 -- -m f
+downmix-mix      mix   44100 2 16 1500 -- -m m
+downmix-burst    burst 44100 2 16 1500 -- -m m -b 64
+mono-mix         mix   44100 1 16 1500 --
+mono-sweep       sweep 44100 1 16 1500 -- -b 96
+mono-burst       burst 44100 1 16 1500 -- -b 64
+
+# Sample rates: MPEG-1
+r32-mix          mix   32000 2 16 1500 --
+r32-burst        burst 32000 2 16 1500 -- -b 96
+r48-mix          mix   48000 2 16 1500 --
+r48-sweep        sweep 48000 2 16 1500 -- -b 192
+r48-burst        burst 48000 1 16 1500 -- -b 64
+
+# Sample rates: MPEG-2
+r16-mix          mix   16000 2 16 1500 --
+r16-burst        burst 16000 1 16 1500 -- -b 16
+r22-mix          mix   22050 2 16 1500 --
+r22-sweep        sweep 22050 2 16 1500 -- -b 64
+r22-burst        burst 22050 2 16 1500 -- -b 32
+r22-b8           mix   22050 1 16 1500 -- -b 8
+r24-mix          mix   24000 2 16 1500 --
+r24-noise        noise 24000 2 16 1500 -- -b 160
+r24-burst        burst 24000 1 16 1500 -- -b 48
+
+# Quality levels
+q0-burst         burst 44100 2 16 1500 -- -q 0
+q1-mix           mix   44100 2 16 1500 -- -q 1
+q2-burst         burst 44100 2 16 1500 -- -q 2
+q3-mix           mix   44100 2 16 1500 -- -q 3
+q4-burst         burst 44100 2 16 1500 -- -q 4
+q6-mix           mix   44100 2 16 1500 -- -q 6
+q7-burst         burst 44100 2 16 1500 -- -q 7
+q8-mix           mix   44100 2 16 1500 -- -q 8
+q9-burst         burst 44100 2 16 1500 -- -q 9
+q9-mix           mix   44100 2 16 1500 -- -q 9 -b 192
+nopsy-mix        mix   44100 2 16 1500 -- -nopsy
+nopsy-burst      burst 22050 2 16 1500 -- -nopsy -b 64
+q2-r22           burst 22050 2 16 1500 -- -q 2 -b 64
+q0-mono          mix   44100 1 16 1500 -- -q 0 -b 96
+
+# VBR and ABR
+v0-mix           mix   44100 2 16 1500 -- -v 0
+v2-burst         burst 44100 2 16 1500 -- -v 2
+v4-mix           mix   44100 2 16 1500 -- -v 4
+v4-sweep         sweep 44100 2 16 2000 -- -v 4
+v6-noise         noise 44100 2 16 1500 -- -v 6
+v9-burst         burst 44100 2 16 1500 -- -v 9
+v4-quiet         quiet 44100 2 16 2000 -- -v 4
+v4-vb            mix   44100 2 16 1500 -- -v 4 -vb 64 192
+v5-r48           mix   48000 2 16 1500 -- -v 5
+v4-r22           burst 22050 2 16 1500 -- -v 4
+v3-mono          mix   44100 1 16 1500 -- -v 3
+v4-q2            burst 44100 2 16 1500 -- -v 4 -q 2
+v4-notag         mix   44100 2 16 1500 -- -v 4 -vbrtag off
+abr-mix          mix   44100 2 16 1500 -- -a
+abr-b96          burst 44100 2 16 1500 -- -a -b 96
+abr-b200         noise 44100 2 16 1500 -- -a -b 200
+abr-r22          mix   22050 2 16 1500 -- -a -b 48
+abr-q2           burst 44100 2 16 1500 -- -a -b 160 -q 2
+
+# Tags and output formats
+lametag-mix      mix   44100 2 16 1500 -- -lametag on
+lametag-v4       burst 44100 2 16 1500 -- -v 4 -lametag on
+vbrtag-cbr       mix   44100 2 16 1500 -- -vbrtag on
+riff-wave        mix   44100 2 16 1500 -- -riff wave
+riff-rmp         mix   44100 2 16 1500 -- -riff rmp
+riff-wave-v4     burst 44100 2 16 1500 -- -riff wave -v 4
+
+# Filter and emphasis switches
+lpf-off          sweep 44100 2 16 2000 -- -lpf off
+lpf-off-b192     sweep 44100 2 16 2000 -- -lpf off -b 192
+lpf-on-b96       sweep 44100 2 16 2000 -- -lpf on -b 96
+emp-5            mix   44100 2 16 1000 -- -emp 5
+emp-c            mix   44100 2 16 1000 -- -emp c
+
+# 8-bit input and resampling
+bits8-mix        mix   44100 2 8  1500 --
+bits8-mono       burst 22050 1 8  1500 -- -b 32
+down-22          mix   44100 2 16 1500 -- -d 22.05
+down-32          burst 48000 2 16 1500 -- -d 32
+down-mono        mix   44100 1 16 1500 -- -d 16 -b 24
+up-48            mix   32000 2 16 1500 -- -d 48
+up-mono          burst 22050 1 16 1500 -- -d 44.1 -b 64
+rate-11          mix   11025 2 16 1500 --
+infreq-32        mix   44100 2 16 1500 -- -s 32
+
+# Lengths around the frame boundaries
+len-1ms          mix   44100 2 16 1    --
+len-26ms         mix   44100 2 16 26   --
+len-27ms         burst 44100 2 16 27   --
+len-100ms        sweep 44100 2 16 100  -- -b 192
+len-100ms-r22    mix   22050 2 16 100  --
+len-500ms-v4     burst 44100 2 16 500  -- -v 4

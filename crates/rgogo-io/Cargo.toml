@@ -1,0 +1,21 @@
+[package]
+name = "rgogo-io"
+description = "File input and output for rgogo: WAV, the libsnd formats, RIFF output"
+version.workspace = true
+edition.workspace = true
+# The code ported from libsnd is under version 2.1 or later.
+license = "LGPL-2.0-or-later AND LGPL-2.1-or-later"
+
+[dependencies]
+rgogo-core.workspace = true
+
+[features]
+# Enables the tests that compare with the C version. Those tests and the C
+# sources are not included in this repository.
+upstream-compare = []
+
+# Runs itself as a child process to give the encoder a standard input and
+# output of its own, so it cannot share them with the test harness.
+[[test]]
+name = "stdio"
+harness = false

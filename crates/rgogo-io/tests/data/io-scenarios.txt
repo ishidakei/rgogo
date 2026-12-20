@@ -1,0 +1,264 @@
+# Sequences of gogo.dll API calls for the paths of the I/O layer that the
+# encoder test cases (crates/rgogo-core/tests/data/cases.txt) do not reach.
+# Each is run through upstream's C code (io-reference.txt holds what came
+# out) and through rgogo_io::Mpge (tests/scenarios.rs, tests/stdio.rs).
+#
+#   NAME [ATTRIBUTE ...]: COMMAND | COMMAND | ...
+#
+# Attributes:
+#   stdin=FILE   the process gets that input file as its standard input,
+#   pipe         through a pipe with "pipe"
+#   stdout       what the process writes to standard output is compared
+#   skiplast     the last byte of every file is left out of the comparison
+#   like=NAME    rgogo is to give the results of scenario NAME, not upstream's
+#                results for this one, which are recorded all the same; the
+#                comment above the scenario says why
+#   noassert     the scenario breaks conditions that upstream's code asserts
+#                (the reference build has NDEBUG); rgogo runs it only in a
+#                build without debug assertions (cargo test --release)
+#
+# "$name = ..." defines text that "$name" stands for afterwards.
+#
+# In file names "@in/" is the directory of the input files (made by
+# tests/scenario/mod.rs), "@out/" the directory of the scenario, in which
+# every file is compared afterwards, and "@padN" a name of N bytes.
+#
+#   init                        MPGE_initializeWork()
+#   cfg MC_KEY P1 P2            MPGE_setConfigure(MC_KEY, P1, P2)
+#   infile NAME                 MC_INPUTFILE, MC_INPDEV_FILE
+#   inlibsnd NAME               MC_INPUTFILE, MC_INPDEV_LIBSND
+#   instdin                     MC_INPUTFILE, MC_INPDEV_STDIO
+#   inuser FILE BITS FREQ CHN SIZE
+#                               MC_INPUTFILE, MC_INPDEV_USERFUNC: a function that
+#                               reads FILE; SIZE -1 is MC_INPDEV_MEMORY_NOSIZE
+#   inusernull                  the same with MPGE_NULL_FUNC
+#   outfile NAME                MC_OUTPUTFILE, MC_OUTDEV_FILE
+#   outstdout                   MC_OUTPUTFILE, MC_OUTDEV_STDOUT
+#   outuser FILE                MC_OUTPUTFILE, MC_OUTDEV_USERFUNC: a function that
+#                               writes FILE
+#   outuservbr FILE             MC_OUTDEV_USERFUNC_WITHVBRTAG: the function
+#                               seeks to the top and returns the size of FILE
+#                               when called without a buffer
+#   outuservbr0 FILE            the same, but the function returns 0 then
+#   outuserfail FILE N          MC_OUTDEV_USERFUNC; the function fails from its
+#   outuservbrfail FILE N       call N+1 on (WITHVBRTAG for the second)
+#   outusernull, outusernullvbr the two devices with MPGE_NULL_FUNC
+#   inbench BITS FREQ CHN SIZE  init_bench_input() and MC_INPDEV_USERFUNC
+#   outbench                    init_bench_output() and MC_OUTDEV_USERFUNC
+#   addtag HEX                  MC_ADDTAG ("-" is no data)
+#   riffinfo HEX                MC_RIFF_INFO
+#   rawfmt BITS CHN FREQ        init_input_raw_format()
+#   detect, track, close, end   MPGE_detectConfigure(), MPGE_processTrack(),
+#                               MPGE_closeCoder(), MPGE_endCoder()
+#   frames [N]                  MPGE_processFrame() N times, or until it does
+#                               not return ME_NOERR
+#   get MG_KEY                  MPGE_getConfigure(MG_KEY)
+#   getin, getout               MG_INPUTFILE, MG_OUTPUTFILE
+#   copy SRC DST                copies a file (not an API call)
+#
+# track, frames and close are left out ("-") after a detect that failed.
+# The functions of inuser and the outuser commands record their calls in
+# @out/user.log.
+
+$begin = init | cfg MC_CPU 1 0
+$info = get MG_ENCODEMODE | get MG_BITRATE | get MG_INPFREQ | get MG_OUTFREQ | get MG_COUNT_FRAME | get MG_NUM_OF_SAMPLES
+$enc = detect | $info | track | get MG_FRAME | close | end
+$io = infile @in/mix.wav | outfile @out/o.mp3
+$vbr = cfg MC_VBR 4 0
+
+# ---- raw PCM
+raw: $begin | infile @in/mix.raw | outfile @out/o.mp3 | $enc
+raw-suffix-case: $begin | copy @in/mix.raw @out/A.RaW | infile @out/A.RaW | outfile @out/o.mp3 | $enc
+raw-format: $begin | rawfmt 8 1 22050 | infile @in/mix8m.raw | outfile @out/o.mp3 | $enc
+raw-format-once: $begin | rawfmt 16 1 32000 | infile @in/mix.raw | outfile @out/a.mp3 | $enc | $begin | infile @in/mix.raw | outfile @out/b.mp3 | $enc
+raw-empty: $begin | infile @in/empty.raw | outfile @out/o.mp3 | $enc
+raw-odd: $begin | infile @in/odd.raw | outfile @out/o.mp3 | $enc
+raw-odd-mono: $begin | cfg MC_ENCODEMODE MC_MODE_MONO 0 | infile @in/odd.raw | outfile @out/o.mp3 | $enc
+# Without MPGE_initializeWork() between two encodings the settings of the
+# first stay, here the input format (the WAV file is read as raw PCM).
+raw-format-sticks: $begin | infile @in/mix.raw | outfile @out/a.mp3 | $enc | infile @in/rate4k-mono.wav | outfile @out/b.mp3 | detect | $info
+
+# ---- WAV files the reader of gogo_io.c takes
+wav-list-mid: $begin | infile @in/list-mid.wav | outfile @out/o.mp3 | $enc
+wav-fmt18: $begin | infile @in/fmt18.wav | outfile @out/o.mp3 | $enc
+wav-fake-data: $begin | infile @in/fake-data.wav | outfile @out/o.mp3 | $enc
+wav-odd-data: $begin | infile @in/odd-data.wav | outfile @out/o.mp3 | $enc
+wav-cut-data: $begin | infile @in/cut-data.wav | outfile @out/o.mp3 | $enc
+wav-stream-size: $begin | infile @in/stream.wav | outfile @out/o.mp3 | $enc
+wav-zero-size: $begin | infile @in/zero-size.wav | outfile @out/o.mp3 | $enc
+wav-hdr-only: $begin | infile @in/hdr-only.wav | outfile @out/o.mp3 | $enc
+wav-other-suffix: $begin | copy @in/mix.wav @out/mix.dat | infile @out/mix.dat | outfile @out/o.mp3 | $enc
+wav-wave-suffix: $begin | copy @in/mix.wav @out/mix.WAVE | infile @out/mix.WAVE | outfile @out/o.mp3 | $enc
+wav-8bit-odd: $begin | infile @in/mix8-odd.wav | outfile @out/o.mp3 | $enc
+wav-8bit-odd-mono: $begin | cfg MC_ENCODEMODE MC_MODE_MONO 0 | infile @in/mix8s-odd.wav | outfile @out/o.mp3 | $enc
+wav-96k: $begin | infile @in/rate96k.wav | outfile @out/o.mp3 | $enc
+wav-4k-mono: $begin | infile @in/rate4k-mono.wav | outfile @out/o.mp3 | $enc
+wav-infreq-outfreq: $begin | cfg MC_INPFREQ 37800 0 | cfg MC_OUTFREQ 24000 0 | $io | $enc
+
+# ---- WAV files it refuses: the error codes, and what libsnd makes of them
+wav-empty: $begin | infile @in/empty.wav | outfile @out/o.mp3 | $enc
+wav-cut-20: $begin | infile @in/cut-20.wav | outfile @out/o.mp3 | $enc
+wav-cut-36: $begin | infile @in/cut-36.wav | outfile @out/o.mp3 | $enc
+wav-cut-40: $begin | infile @in/cut-40.wav | outfile @out/o.mp3 | $enc
+wav-list-first: $begin | infile @in/list-first.wav | outfile @out/o.mp3 | $enc
+wav-extensible: $begin | infile @in/extensible.wav | outfile @out/o.mp3 | $enc
+wav-ulaw: $begin | infile @in/ulaw.wav | outfile @out/o.mp3 | $enc
+wav-bits24: $begin | infile @in/bits24.wav | outfile @out/o.mp3 | $enc
+wav-bits24-resample: $begin | infile @in/bits24-22000.wav | outfile @out/o.mp3 | $enc
+wav-ch3: $begin | infile @in/ch3.wav | outfile @out/o.mp3 | $enc
+wav-rate-30: $begin | infile @in/rate30.wav | outfile @out/o.mp3 | $enc
+wav-rate-0: $begin | infile @in/rate0.wav | outfile @out/o.mp3 | $enc
+wav-garbage: $begin | infile @in/garbage.wav | outfile @out/o.mp3 | $enc
+in-missing: $begin | infile @in/nothing.wav | outfile @out/o.mp3 | $enc
+out-missing-dir: $begin | infile @in/mix.wav | outfile @out/nodir/o.mp3 | $enc
+
+# ---- libsnd, chosen by the caller and as the fallback of the WAV reader
+snd-aiff: $begin | inlibsnd @in/mix.aiff | outfile @out/o.mp3 | $enc
+snd-au: $begin | inlibsnd @in/mix.au | outfile @out/o.mp3 | $enc
+snd-au-ulaw: $begin | inlibsnd @in/ulaw.au | outfile @out/o.mp3 | $enc
+snd-svx: $begin | inlibsnd @in/mono.iff | outfile @out/o.mp3 | $enc
+snd-wav: $begin | inlibsnd @in/mix.wav | outfile @out/o.mp3 | $enc
+snd-wav-8bit: $begin | inlibsnd @in/mix8-odd.wav | outfile @out/o.mp3 | $enc
+snd-aiff-mono-mode: $begin | cfg MC_ENCODEMODE MC_MODE_MONO 0 | cfg MC_OUTFREQ 32000 0 | inlibsnd @in/mix.aiff | outfile @out/o.mp3 | $enc
+snd-aiff24: $begin | inlibsnd @in/aiff24.aiff | outfile @out/o.mp3 | $enc
+snd-cut: $begin | inlibsnd @in/cut.aiff | outfile @out/o.mp3 | $enc
+snd-garbage: $begin | inlibsnd @in/garbage.wav | outfile @out/o.mp3 | $enc
+snd-empty: $begin | inlibsnd @in/empty.wav | outfile @out/o.mp3 | $enc
+snd-missing: $begin | inlibsnd @in/nothing.aiff | outfile @out/o.mp3 | $enc
+fallback-aiff: $begin | infile @in/mix.aiff | outfile @out/o.mp3 | $enc
+fallback-au: $begin | infile @in/mix.au | outfile @out/o.mp3 | $enc
+fallback-au-ulaw: $begin | infile @in/ulaw.au | outfile @out/o.mp3 | $enc
+fallback-svx: $begin | infile @in/mono.iff | outfile @out/o.mp3 | $enc
+# After the fallback the input device stays libsnd, which does not take the
+# word "data" in a comment for the data chunk.
+fallback-sticks: $begin | infile @in/mix.aiff | outfile @out/a.mp3 | $enc | infile @in/fake-data.wav | outfile @out/b.mp3 | detect | $info
+
+# ---- input through a user function
+user-in: $begin | inuser @in/mix.raw 16 44100 2 52920 | getin | outfile @out/o.mp3 | $enc
+user-in-nosize: $begin | inuser @in/mix.raw 16 44100 2 -1 | outfile @out/o.mp3 | $enc
+user-in-small-size: $begin | inuser @in/mix.raw 16 44100 2 20000 | outfile @out/o.mp3 | $enc
+user-in-8bit-mono: $begin | inuser @in/mix8m.raw 8 22050 1 -1 | outfile @out/o.mp3 | $enc
+user-in-resample: $begin | inuser @in/mix.raw 16 37800 2 52920 | outfile @out/o.mp3 | $enc
+user-in-mono-mode: $begin | cfg MC_ENCODEMODE MC_MODE_MONO 0 | inuser @in/mix.raw 16 44100 2 52920 | outfile @out/o.mp3 | $enc
+user-in-24bit: $begin | inuser @in/mix.raw 24 44100 2 -1 | outfile @out/o.mp3 | $enc
+user-in-null: $begin | inusernull | outfile @out/o.mp3 | $enc
+user-in-empty: $begin | inuser @in/empty.raw 16 44100 2 -1 | outfile @out/o.mp3 | $enc
+user-in-frames: $begin | inuser @in/mix.raw 16 44100 2 52920 | outfile @out/o.mp3 | detect | frames | get MG_FRAME | close | end
+
+# ---- output through a user function
+user-out: $begin | infile @in/mix.wav | getout | outuser @out/o.mp3 | getout | detect | getout | $info | track | close | end
+user-out-vbr: $begin | $vbr | infile @in/mix.wav | outuser @out/o.mp3 | $enc
+user-out-vbrtag: $begin | $vbr | infile @in/mix.wav | outuservbr @out/o.mp3 | $enc
+user-out-vbrtag-noseek: $begin | $vbr | infile @in/mix.wav | outuservbr0 @out/o.mp3 | $enc
+user-out-vbrtag-cbr: $begin | infile @in/mix.wav | outuservbr @out/o.mp3 | $enc
+user-out-lametag: $begin | cfg MC_WRITELAMETAG 1 0 | infile @in/mix.wav | outuservbr @out/o.mp3 | $enc
+user-out-notag: $begin | $vbr | cfg MC_WRITEVBRTAG 0 0 | infile @in/mix.wav | outuservbr @out/o.mp3 | $enc
+user-out-wave: $begin | cfg MC_OUTPUT_FORMAT MC_OUTPUT_RIFF_WAVE 0 | infile @in/mix.wav | outuser @out/o.wav | $enc
+user-out-wave-vbrtag: $begin | $vbr | cfg MC_OUTPUT_FORMAT MC_OUTPUT_RIFF_WAVE 0 | infile @in/mix.wav | outuservbr @out/o.wav | $enc
+user-out-wave-noseek: $begin | $vbr | cfg MC_OUTPUT_FORMAT MC_OUTPUT_RIFF_WAVE 0 | infile @in/mix.wav | outuservbr0 @out/o.wav | $enc
+user-out-rmp-vbrtag: $begin | $vbr | cfg MC_OUTPUT_FORMAT MC_OUTPUT_RIFF_RMP 0 | riffinfo 494e414d7469746c6573 | infile @in/mix.wav | outuservbr @out/o.rmp | $enc
+user-out-suffix: $begin | infile @in/mix.wav | outfile @out/o.wav | outuservbr @out/o.bin | getout | $enc
+user-out-null: $begin | infile @in/mix.wav | outusernull | $enc
+user-out-null-vbr: $begin | infile @in/mix.wav | outusernullvbr | $enc
+user-out-fail: $begin | infile @in/mix.wav | outuserfail @out/o.mp3 3 | detect | frames | get MG_FRAME | end
+user-out-fail-close: $begin | infile @in/mix.wav | outuserfail @out/o.mp3 3 | detect | frames | get MG_FRAME | close | end
+user-out-fail-track: $begin | $vbr | infile @in/mix.wav | outuservbrfail @out/o.mp3 5 | detect | track | get MG_FRAME | close | end
+user-out-wave-fail: $begin | cfg MC_OUTPUT_FORMAT MC_OUTPUT_RIFF_WAVE 0 | infile @in/mix.wav | outuserfail @out/o.wav 10 | $enc
+user-out-rmp-fail: $begin | cfg MC_OUTPUT_FORMAT MC_OUTPUT_RIFF_RMP 0 | infile @in/mix.wav | outuservbrfail @out/o.rmp 5 | $enc
+user-both: $begin | $vbr | inuser @in/mix.raw 16 44100 2 52920 | outuservbr @out/o.mp3 | getin | getout | $enc
+user-both-frames: $begin | inuser @in/mix.raw 16 44100 2 -1 | outuser @out/o.mp3 | detect | frames 4 | get MG_FRAME | close | end
+
+# ---- the input and output of the benchmark (-test)
+bench: $begin | inbench 16 44100 2 150000 | outfile @out/o.mp3 | $enc
+bench-mono: $begin | inbench 16 22050 1 60000 | outfile @out/o.mp3 | $enc
+bench-default-size: $begin | inbench 16 44100 2 -1 | outbench | detect | $info
+bench-out: $begin | infile @in/mix.wav | outbench | $enc
+
+# ---- MC_ADDTAG
+addtag: $begin | addtag 5441477469746c65000000000000000000000000000000000000000000000000ff | $io | $enc
+addtag-twice: $begin | addtag 414243 | addtag 44 | $io | $enc
+addtag-vbr: $begin | $vbr | addtag 5441470102030405060708090a0b0c0d0e0f | $io | $enc
+addtag-lametag: $begin | cfg MC_WRITELAMETAG 1 0 | addtag 5441470102030405060708090a0b0c0d0e0f | $io | $enc
+addtag-wave: $begin | $vbr | cfg MC_OUTPUT_FORMAT MC_OUTPUT_RIFF_WAVE 0 | addtag 5441470102030405060708090a0b0c0d0e0f | infile @in/mix.wav | outfile @out/o.wav | $enc
+addtag-rmp: $begin | $vbr | addtag 5441470102030405060708090a0b0c0d0e0f | infile @in/mix.wav | outfile @out/o.rmp | $enc
+addtag-empty: $begin | addtag - | $io | $enc
+addtag-user-out: $begin | $vbr | addtag 544147010203 | infile @in/mix.wav | outuservbr @out/o.mp3 | $enc
+addtag-freed-by-end: $begin | addtag 544147010203 | end | $io | $enc
+
+# ---- MC_RIFF_INFO and the RIFF output formats
+riffinfo-wave: $begin | cfg MC_OUTPUT_FORMAT MC_OUTPUT_RIFF_WAVE 0 | riffinfo 494e414d7469746c6573 | riffinfo 49415254736f6d656f6e6573 | infile @in/mix.wav | outfile @out/o.wav | $enc
+# Upstream never sets the pad byte after an entry of odd length: the file
+# gets what the heap held. Here the entry is the end of the file.
+riffinfo-odd skiplast: $begin | cfg MC_OUTPUT_FORMAT MC_OUTPUT_RIFF_WAVE 0 | riffinfo 494e414d7469746c6573 | riffinfo 49415254736f6d656f6e65 | infile @in/mix.wav | outfile @out/o.wav | $enc
+riffinfo-rmp: $begin | cfg MC_OUTPUT_FORMAT MC_OUTPUT_RIFF_RMP 0 | riffinfo 494e414d7469746c6573 | riffinfo 49415254 | infile @in/mix.wav | outfile @out/o.rmp | $enc
+riffinfo-vbr: $begin | $vbr | riffinfo 494e414d7469746c6573 | infile @in/mix.wav | outfile @out/o.wav | $enc
+riffinfo-short: $begin | riffinfo 414243 | riffinfo - | infile @in/mix.wav | outfile @out/o.wav | $enc
+riffinfo-mp3: $begin | riffinfo 494e414d7469746c6573 | $io | $enc
+riffinfo-freed-by-end: $begin | riffinfo 494e414d7469746c6573 | end | infile @in/mix.wav | outfile @out/o.wav | $enc
+riff-suffix-wav: $begin | infile @in/mix.wav | outfile @out/o.wav | $enc
+riff-suffix-wave: $begin | infile @in/mix.wav | outfile @out/o.Wave | $enc
+riff-suffix-rmp: $begin | infile @in/mix.wav | outfile @out/o.RMP | $enc
+riff-suffix-raw: $begin | infile @in/mix.wav | outfile @out/o.raw | $enc
+riff-format-over-suffix: $begin | cfg MC_OUTPUT_FORMAT MC_OUTPUT_NORMAL 0 | infile @in/mix.wav | outfile @out/o.wav | $enc
+# The format the suffix chose stays: b.mp3 gets the room for a RIFF header.
+riff-format-sticks: $begin | infile @in/mix.wav | outfile @out/a.wav | $enc | infile @in/mix.wav | outfile @out/b.mp3 | detect | $info
+riff-wave-frames-2: $begin | infile @in/mix.wav | outfile @out/o.wav | detect | frames 2 | close | end
+riff-wave-frames-3: $begin | infile @in/mix.wav | outfile @out/o.wav | detect | frames 3 | close | end
+riff-rmp-frames-2: $begin | infile @in/mix.wav | outfile @out/o.rmp | detect | frames 2 | close | end
+riff-rmp-frames-3: $begin | riffinfo 494e414d7469746c6573 | infile @in/mix.wav | outfile @out/o.rmp | detect | frames 3 | close | end
+riff-wave-vbr-empty: $begin | $vbr | infile @in/empty.raw | outfile @out/o.wav | $enc
+riff-wave-mono-32k: $begin | cfg MC_ENCODEMODE MC_MODE_MONO 0 | cfg MC_OUTFREQ 32000 0 | cfg MC_BITRATE 64 0 | infile @in/mix.wav | outfile @out/o.wav | $enc
+format-bad: $begin | cfg MC_OUTPUT_FORMAT 3 0 | $io | $enc
+
+# ---- file names
+name-derived: $begin | copy @in/mix.wav @out/song.wav | infile @out/song.wav | getout | detect | getout | track | close | end
+name-derived-rmp: $begin | cfg MC_OUTPUT_FORMAT MC_OUTPUT_RIFF_RMP 0 | copy @in/mix.raw @out/song.raw | infile @out/song.raw | detect | getout | track | close | end
+name-derived-wave: $begin | cfg MC_OUTPUT_FORMAT MC_OUTPUT_RIFF_WAVE 0 | copy @in/mix.aiff @out/song.aiff | infile @out/song.aiff | detect | getout | track | close | end
+name-derived-no-suffix: $begin | copy @in/mix.wav @out/song | infile @out/song | detect | getout | track | close | end
+name-derived-long-suffix: $begin | copy @in/mix.wav @out/song.wavefile | infile @out/song.wavefile | detect | getout | track | close | end
+name-derived-libsnd: $begin | copy @in/mix.au @out/song.au | inlibsnd @out/song.au | detect | getout | track | close | end
+# The derived name stays too: the second encoding opens a.mp3 again.
+name-derived-sticks: $begin | copy @in/mix.wav @out/a.wav | copy @in/mix.wav @out/b.wav | infile @out/a.wav | $enc | infile @out/b.wav | detect | getout
+name-limit: $begin | infile @pad255 | getin | infile @pad256 | getin | inlibsnd @pad256 | outfile @pad255 | getout | outfile @pad256 | getout
+name-limit-switches-device: $begin | inuser @in/mix.raw 16 44100 2 -1 | getin | infile @pad300 | getin | outfile @out/o.mp3 | $enc
+name-stdio: $begin | instdin | getin | outstdout | getout
+
+# ---- how a session runs
+frames: $begin | $io | detect | frames | get MG_FRAME | close | end
+frames-partial: $begin | $io | detect | frames 3 | get MG_FRAME | close | end
+frames-none: $begin | $io | detect | close | end
+two-sessions: $begin | cfg MC_BITRATE 96 0 | infile @in/mix.wav | outfile @out/a.mp3 | $enc | $begin | infile @in/rate96k.wav | outfile @out/b.mp3 | $enc
+# The input frequency of the first encoding overrides the second file's.
+session-settings-stick: $begin | cfg MC_BITRATE 96 0 | infile @in/rate96k.wav | outfile @out/a.mp3 | $enc | infile @in/mix.wav | outfile @out/b.mp3 | detect | $info
+# A whole second encoding without MPGE_initializeWork(), which upstream's
+# documentation asks for before each encoding. Upstream goes on with the
+# encoder state the first one left (frame counter, bit reservoir, the rest of
+# the bit buffer) and writes a stream that loses frame sync after two frames.
+session-without-init noassert: $begin | infile @in/mix.raw | outfile @out/a.mp3 | $enc | infile @in/mix.aiff | outfile @out/b.mp3 | $enc
+threads-2: init | cfg MC_CPU 2 0 | $io | detect | track | close | end
+threads-2-wave: init | cfg MC_CPU 2 0 | $vbr | riffinfo 494e414d7469746c6573 | infile @in/mix.wav | outfile @out/o.wav | detect | track | close | end
+
+# ---- standard input and output
+stdio-in stdin=mix.wav: $begin | instdin | outfile @out/o.mp3 | $enc
+stdio-in-pipe stdin=mix.wav pipe: $begin | instdin | outfile @out/o.mp3 | $enc
+stdio-in-empty stdin=empty.wav: $begin | instdin | outfile @out/o.mp3 | $enc
+stdio-in-aiff stdin=mix.aiff: $begin | instdin | outfile @out/o.mp3 | $enc
+stdio-out stdout: $begin | infile @in/mix.wav | outstdout | $enc
+stdio-out-vbr stdout: $begin | $vbr | infile @in/mix.wav | outstdout | $enc
+stdio-out-wave stdout: $begin | cfg MC_OUTPUT_FORMAT MC_OUTPUT_RIFF_WAVE 0 | riffinfo 494e414d7469746c6573 | infile @in/mix.wav | outstdout | $enc
+stdio-both stdin=mix.wav pipe stdout: $begin | instdin | getout | detect | getout | $info | track | close | end
+stdio-libsnd-wav stdin=mix.wav: $begin | inlibsnd - | outfile @out/o.mp3 | $enc
+stdio-libsnd-au stdin=mix.au: $begin | inlibsnd - | outfile @out/o.mp3 | $enc
+stdio-libsnd-ulaw stdin=ulaw.au: $begin | inlibsnd - | outfile @out/o.mp3 | $enc
+stdio-libsnd-svx stdin=mono.iff: $begin | inlibsnd - | outfile @out/o.mp3 | $enc
+# libsnd seeks on standard input. On a pipe that fails without notice, and
+# upstream's parsers read from the wrong place and refuse the file. rgogo
+# cannot tell a pipe from a file and reads both as upstream reads a file.
+stdio-libsnd-wav-pipe stdin=mix.wav pipe like=stdio-libsnd-wav: $begin | inlibsnd - | outfile @out/o.mp3 | $enc
+stdio-libsnd-au-pipe stdin=mix.au pipe like=stdio-libsnd-au: $begin | inlibsnd - | outfile @out/o.mp3 | $enc
+# Upstream's AIFF parser does not come back from standard input: it looks
+# for chunks up to the length it assumes there, 0x7FFF0000, and past the end
+# of the input it goes round on what it read last. rgogo's libsnd gives the
+# loop up, and the file is refused.
+stdio-libsnd-aiff stdin=mix.aiff like=stdio-in-aiff: $begin | inlibsnd - | outfile @out/o.mp3 | $enc
+stdio-libsnd-aiff-pipe stdin=mix.aiff pipe like=stdio-in-aiff: $begin | inlibsnd - | outfile @out/o.mp3 | $enc

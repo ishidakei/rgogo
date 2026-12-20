@@ -1,0 +1,2660 @@
+[inputs]
+input aiff24.aiff 26514 640fc763c3b62cc6
+input bits24-22000.wav 26504 8d112b35b5f7cdf9
+input bits24.wav 26504 38c0822169ddc386
+input ch3.wav 6044 1f6ed96811a76f45
+input cut-20.wav 20 e90ceae67196c25e
+input cut-36.wav 36 33b15fe141d4fae4
+input cut-40.wav 40 9f38ae2f69801e2c
+input cut-data.wav 10045 ca15f1ed12db3c2e
+input cut.aiff 26487 8414b7243cc4e0ae
+input empty.raw 0 cbf29ce484222325
+input empty.wav 0 cbf29ce484222325
+input extensible.wav 52988 14b9a1ac95e1afeb
+input fake-data.wav 52992 d5b30fc9dacaf627
+input fmt18.wav 52966 a885842e5e89a87b
+input garbage.wav 3000 2dd993258a918e95
+input hdr-only.wav 44 359a0c3b27664dfe
+input list-first.wav 52994 ee17c64cbb9001b5
+input list-mid.wav 52994 735649f6f7d29559
+input mix.aiff 52974 38ab8bcc776c0f5b
+input mix.au 52944 7b3f6daf2e087002
+input mix.raw 52920 7f0ba8673a1c3074
+input mix.wav 52964 9cdf0ddbaf0bcb97
+input mix8-odd.wav 6046 519a374799c6cc42
+input mix8m.raw 6615 80535dd6698b8c13
+input mix8s-odd.wav 6046 bb53de9486665e5c
+input mono.iff 6664 fa1196c87f23b3dc
+input odd-data.wav 4048 d6f8923ff4438b42
+input odd.raw 4003 14b57b322db24a92
+input rate0.wav 164 f5e689bc895f204b
+input rate30.wav 164 2a216bf346ca2db5
+input rate4k-mono.wav 3244 0dedc6b73a469fe1
+input rate96k.wav 76844 13523507beda4db6
+input stream.wav 52964 d7df47f38f761c6b
+input ulaw.au 2424 d2f527e922446876
+input ulaw.wav 2458 4ca1f9f91d460c3e
+input zero-size.wav 52964 75bc36131771c06b
+[raw]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mix.raw => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5433 29c9402522ffd5fd
+[raw-suffix-case]
+init => 0
+cfg MC_CPU 1 0 => 0
+copy @in/mix.raw @out/A.RaW => 0
+infile @out/A.RaW => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file A.RaW 52920 7f0ba8673a1c3074
+file o.mp3 5433 29c9402522ffd5fd
+[raw-format]
+init => 0
+cfg MC_CPU 1 0 => 0
+rawfmt 8 1 22050 => 0
+infile @in/mix8m.raw => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 0
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 22050
+get MG_OUTFREQ => 0 22050
+get MG_COUNT_FRAME => 0 14
+get MG_NUM_OF_SAMPLES => 0 576
+track => 0
+get MG_FRAME => 0 14
+close => 0
+end => 0
+file o.mp3 5851 110549b009f89749
+[raw-format-once]
+init => 0
+cfg MC_CPU 1 0 => 0
+rawfmt 16 1 32000 => 0
+infile @in/mix.raw => 0
+outfile @out/a.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 0
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 32000
+get MG_OUTFREQ => 0 32000
+get MG_COUNT_FRAME => 0 25
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 25
+close => 0
+end => 0
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mix.raw => 0
+outfile @out/b.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file a.mp3 14400 fa674eb18be4af27
+file b.mp3 5433 29c9402522ffd5fd
+[raw-empty]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/empty.raw => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 1
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 2
+close => 0
+end => 0
+file o.mp3 835 71c270d3d5d859f9
+[raw-odd]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/odd.raw => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 3
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 3
+close => 0
+end => 0
+file o.mp3 1253 90f596d6acf3c335
+[raw-odd-mono]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_ENCODEMODE MC_MODE_MONO 0 => 0
+infile @in/odd.raw => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 0
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 3
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 3
+close => 0
+end => 0
+file o.mp3 1253 3a6762fa38357d2d
+[raw-format-sticks]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mix.raw => 0
+outfile @out/a.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+infile @in/rate4k-mono.wav => 0
+outfile @out/b.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 2
+get MG_NUM_OF_SAMPLES => 0 1152
+file a.mp3 5433 29c9402522ffd5fd
+file b.mp3 0 cbf29ce484222325
+[wav-list-mid]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/list-mid.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5433 29c9402522ffd5fd
+[wav-fmt18]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/fmt18.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5433 29c9402522ffd5fd
+[wav-fake-data]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/fake-data.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 2
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 2
+close => 0
+end => 0
+file o.mp3 835 a0385d51ba4b2177
+[wav-odd-data]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/odd-data.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 3
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 3
+close => 0
+end => 0
+file o.mp3 1253 90f596d6acf3c335
+[wav-cut-data]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/cut-data.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 4
+close => 0
+end => 0
+file o.mp3 1671 cbd86d4a7f97e8b0
+[wav-stream-size]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/stream.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 1
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5433 29c9402522ffd5fd
+[wav-zero-size]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/zero-size.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 1
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5433 29c9402522ffd5fd
+[wav-hdr-only]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/hdr-only.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 1
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 2
+close => 0
+end => 0
+file o.mp3 835 71c270d3d5d859f9
+[wav-other-suffix]
+init => 0
+cfg MC_CPU 1 0 => 0
+copy @in/mix.wav @out/mix.dat => 0
+infile @out/mix.dat => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file mix.dat 52964 9cdf0ddbaf0bcb97
+file o.mp3 5433 29c9402522ffd5fd
+[wav-wave-suffix]
+init => 0
+cfg MC_CPU 1 0 => 0
+copy @in/mix.wav @out/mix.WAVE => 0
+infile @out/mix.WAVE => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file mix.WAVE 52964 9cdf0ddbaf0bcb97
+file o.mp3 5433 29c9402522ffd5fd
+[wav-8bit-odd]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mix8-odd.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 0
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 22050
+get MG_OUTFREQ => 0 22050
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 576
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5433 fba23aaf9ccab6ca
+[wav-8bit-odd-mono]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_ENCODEMODE MC_MODE_MONO 0 => 0
+infile @in/mix8s-odd.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 0
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 22050
+get MG_OUTFREQ => 0 22050
+get MG_COUNT_FRAME => 0 8
+get MG_NUM_OF_SAMPLES => 0 576
+track => 0
+get MG_FRAME => 0 8
+close => 0
+end => 0
+file o.mp3 3343 7de42fe6290e8068
+[wav-96k]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/rate96k.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 96000
+get MG_OUTFREQ => 0 48000
+get MG_COUNT_FRAME => 0 10
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 10
+close => 0
+end => 0
+file o.mp3 3840 b0c4157ec354ce4a
+[wav-4k-mono]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/rate4k-mono.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 0
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 4000
+get MG_OUTFREQ => 0 16000
+get MG_COUNT_FRAME => 0 14
+get MG_NUM_OF_SAMPLES => 0 576
+track => 0
+get MG_FRAME => 0 14
+close => 0
+end => 0
+file o.mp3 8064 bd835eef64f9f986
+[wav-infreq-outfreq]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_INPFREQ 37800 0 => 0
+cfg MC_OUTFREQ 24000 0 => 0
+infile @in/mix.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 1
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 37800
+get MG_OUTFREQ => 0 24000
+get MG_COUNT_FRAME => 0 17
+get MG_NUM_OF_SAMPLES => 0 576
+track => 0
+get MG_FRAME => 0 17
+close => 0
+end => 0
+file o.mp3 6528 357e24ba6fe1e308
+[wav-empty]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/empty.wav => 0
+outfile @out/o.mp3 => 0
+detect => 17
+get MG_ENCODEMODE => 11
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 0
+get MG_OUTFREQ => 0 0
+get MG_COUNT_FRAME => 0 0
+get MG_NUM_OF_SAMPLES => 0 0
+track => -
+get MG_FRAME => 0 0
+close => -
+end => 0
+[wav-cut-20]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/cut-20.wav => 0
+outfile @out/o.mp3 => 0
+detect => 17
+get MG_ENCODEMODE => 11
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 0
+get MG_OUTFREQ => 0 0
+get MG_COUNT_FRAME => 0 0
+get MG_NUM_OF_SAMPLES => 0 0
+track => -
+get MG_FRAME => 0 0
+close => -
+end => 0
+[wav-cut-36]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/cut-36.wav => 0
+outfile @out/o.mp3 => 0
+detect => 17
+get MG_ENCODEMODE => 11
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 0
+get MG_OUTFREQ => 0 0
+get MG_COUNT_FRAME => 0 0
+get MG_NUM_OF_SAMPLES => 0 0
+track => -
+get MG_FRAME => 0 0
+close => -
+end => 0
+[wav-cut-40]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/cut-40.wav => 0
+outfile @out/o.mp3 => 0
+detect => 17
+get MG_ENCODEMODE => 11
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 0
+get MG_OUTFREQ => 0 0
+get MG_COUNT_FRAME => 0 0
+get MG_NUM_OF_SAMPLES => 0 0
+track => -
+get MG_FRAME => 0 0
+close => -
+end => 0
+[wav-list-first]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/list-first.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5433 29c9402522ffd5fd
+[wav-extensible]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/extensible.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5433 29c9402522ffd5fd
+[wav-ulaw]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/ulaw.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 0
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 8000
+get MG_OUTFREQ => 0 16000
+get MG_COUNT_FRAME => 0 11
+get MG_NUM_OF_SAMPLES => 0 576
+track => 0
+get MG_FRAME => 0 11
+close => 0
+end => 0
+file o.mp3 6336 5add44a850c31cc2
+[wav-bits24]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/bits24.wav => 0
+outfile @out/o.mp3 => 0
+detect => 17
+get MG_ENCODEMODE => 11
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 0
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 0
+get MG_NUM_OF_SAMPLES => 0 0
+track => -
+get MG_FRAME => 0 0
+close => -
+end => 0
+[wav-bits24-resample]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/bits24-22000.wav => 0
+outfile @out/o.mp3 => 0
+detect => 10
+get MG_ENCODEMODE => 11
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 0
+get MG_OUTFREQ => 0 22050
+get MG_COUNT_FRAME => 0 0
+get MG_NUM_OF_SAMPLES => 0 0
+track => -
+get MG_FRAME => 0 0
+close => -
+end => 0
+[wav-ch3]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/ch3.wav => 0
+outfile @out/o.mp3 => 0
+detect => 17
+get MG_ENCODEMODE => 11
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 0
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 0
+get MG_NUM_OF_SAMPLES => 0 0
+track => -
+get MG_FRAME => 0 0
+close => -
+end => 0
+[wav-rate-30]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/rate30.wav => 0
+outfile @out/o.mp3 => 0
+detect => 15
+get MG_ENCODEMODE => 11
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 0
+get MG_OUTFREQ => 0 16000
+get MG_COUNT_FRAME => 0 0
+get MG_NUM_OF_SAMPLES => 0 0
+track => -
+get MG_FRAME => 0 0
+close => -
+end => 0
+[wav-rate-0]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/rate0.wav => 0
+outfile @out/o.mp3 => 0
+detect => 15
+get MG_ENCODEMODE => 11
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 0
+get MG_OUTFREQ => 0 16000
+get MG_COUNT_FRAME => 0 0
+get MG_NUM_OF_SAMPLES => 0 0
+track => -
+get MG_FRAME => 0 0
+close => -
+end => 0
+[wav-garbage]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/garbage.wav => 0
+outfile @out/o.mp3 => 0
+detect => 17
+get MG_ENCODEMODE => 11
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 0
+get MG_OUTFREQ => 0 0
+get MG_COUNT_FRAME => 0 0
+get MG_NUM_OF_SAMPLES => 0 0
+track => -
+get MG_FRAME => 0 0
+close => -
+end => 0
+[in-missing]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/nothing.wav => 0
+outfile @out/o.mp3 => 0
+detect => 13
+get MG_ENCODEMODE => 11
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 0
+get MG_OUTFREQ => 0 0
+get MG_COUNT_FRAME => 0 0
+get MG_NUM_OF_SAMPLES => 0 0
+track => -
+get MG_FRAME => 0 0
+close => -
+end => 0
+[out-missing-dir]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mix.wav => 0
+outfile @out/nodir/o.mp3 => 0
+detect => 14
+get MG_ENCODEMODE => 11
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 0
+get MG_NUM_OF_SAMPLES => 0 0
+track => -
+get MG_FRAME => 0 0
+close => -
+end => 0
+[snd-aiff]
+init => 0
+cfg MC_CPU 1 0 => 0
+inlibsnd @in/mix.aiff => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5433 29c9402522ffd5fd
+[snd-au]
+init => 0
+cfg MC_CPU 1 0 => 0
+inlibsnd @in/mix.au => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5433 29c9402522ffd5fd
+[snd-au-ulaw]
+init => 0
+cfg MC_CPU 1 0 => 0
+inlibsnd @in/ulaw.au => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 0
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 8000
+get MG_OUTFREQ => 0 16000
+get MG_COUNT_FRAME => 0 11
+get MG_NUM_OF_SAMPLES => 0 576
+track => 0
+get MG_FRAME => 0 11
+close => 0
+end => 0
+file o.mp3 6336 5add44a850c31cc2
+[snd-svx]
+init => 0
+cfg MC_CPU 1 0 => 0
+inlibsnd @in/mono.iff => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 0
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 22050
+get MG_OUTFREQ => 0 22050
+get MG_COUNT_FRAME => 0 14
+get MG_NUM_OF_SAMPLES => 0 576
+track => 0
+get MG_FRAME => 0 14
+close => 0
+end => 0
+file o.mp3 5851 110549b009f89749
+[snd-wav]
+init => 0
+cfg MC_CPU 1 0 => 0
+inlibsnd @in/mix.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5433 29c9402522ffd5fd
+[snd-wav-8bit]
+init => 0
+cfg MC_CPU 1 0 => 0
+inlibsnd @in/mix8-odd.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 0
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 22050
+get MG_OUTFREQ => 0 22050
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 576
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5433 fba23aaf9ccab6ca
+[snd-aiff-mono-mode]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_ENCODEMODE MC_MODE_MONO 0 => 0
+cfg MC_OUTFREQ 32000 0 => 0
+inlibsnd @in/mix.aiff => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 0
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 32000
+get MG_COUNT_FRAME => 0 10
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 10
+close => 0
+end => 0
+file o.mp3 5760 9f2c7e88d8728b56
+[snd-aiff24]
+init => 0
+cfg MC_CPU 1 0 => 0
+inlibsnd @in/aiff24.aiff => 0
+outfile @out/o.mp3 => 0
+detect => 17
+get MG_ENCODEMODE => 11
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 0
+get MG_OUTFREQ => 0 0
+get MG_COUNT_FRAME => 0 0
+get MG_NUM_OF_SAMPLES => 0 0
+track => -
+get MG_FRAME => 0 0
+close => -
+end => 0
+[snd-cut]
+init => 0
+cfg MC_CPU 1 0 => 0
+inlibsnd @in/cut.aiff => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 7
+close => 0
+end => 0
+file o.mp3 2925 7f47589be05cf737
+[snd-garbage]
+init => 0
+cfg MC_CPU 1 0 => 0
+inlibsnd @in/garbage.wav => 0
+outfile @out/o.mp3 => 0
+detect => 17
+get MG_ENCODEMODE => 11
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 0
+get MG_OUTFREQ => 0 0
+get MG_COUNT_FRAME => 0 0
+get MG_NUM_OF_SAMPLES => 0 0
+track => -
+get MG_FRAME => 0 0
+close => -
+end => 0
+[snd-empty]
+init => 0
+cfg MC_CPU 1 0 => 0
+inlibsnd @in/empty.wav => 0
+outfile @out/o.mp3 => 0
+detect => 17
+get MG_ENCODEMODE => 11
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 0
+get MG_OUTFREQ => 0 0
+get MG_COUNT_FRAME => 0 0
+get MG_NUM_OF_SAMPLES => 0 0
+track => -
+get MG_FRAME => 0 0
+close => -
+end => 0
+[snd-missing]
+init => 0
+cfg MC_CPU 1 0 => 0
+inlibsnd @in/nothing.aiff => 0
+outfile @out/o.mp3 => 0
+detect => 13
+get MG_ENCODEMODE => 11
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 0
+get MG_OUTFREQ => 0 0
+get MG_COUNT_FRAME => 0 0
+get MG_NUM_OF_SAMPLES => 0 0
+track => -
+get MG_FRAME => 0 0
+close => -
+end => 0
+[fallback-aiff]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mix.aiff => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5433 29c9402522ffd5fd
+[fallback-au]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mix.au => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5433 29c9402522ffd5fd
+[fallback-au-ulaw]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/ulaw.au => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 0
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 8000
+get MG_OUTFREQ => 0 16000
+get MG_COUNT_FRAME => 0 11
+get MG_NUM_OF_SAMPLES => 0 576
+track => 0
+get MG_FRAME => 0 11
+close => 0
+end => 0
+file o.mp3 6336 5add44a850c31cc2
+[fallback-svx]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mono.iff => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 0
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 22050
+get MG_OUTFREQ => 0 22050
+get MG_COUNT_FRAME => 0 14
+get MG_NUM_OF_SAMPLES => 0 576
+track => 0
+get MG_FRAME => 0 14
+close => 0
+end => 0
+file o.mp3 5851 110549b009f89749
+[fallback-sticks]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mix.aiff => 0
+outfile @out/a.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+infile @in/fake-data.wav => 0
+outfile @out/b.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 2
+get MG_NUM_OF_SAMPLES => 0 1152
+file a.mp3 5433 29c9402522ffd5fd
+file b.mp3 0 cbf29ce484222325
+[user-in]
+init => 0
+cfg MC_CPU 1 0 => 0
+inuser @in/mix.raw 16 44100 2 52920 => 0
+getin => 0 ""
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5433 29c9402522ffd5fd
+file user.log 156 676f7ea37fae935d
+[user-in-nosize]
+init => 0
+cfg MC_CPU 1 0 => 0
+inuser @in/mix.raw 16 44100 2 -1 => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 1
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5433 29c9402522ffd5fd
+file user.log 184 fb3e1f158e9710ee
+[user-in-small-size]
+init => 0
+cfg MC_CPU 1 0 => 0
+inuser @in/mix.raw 16 44100 2 20000 => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 6
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 6
+close => 0
+end => 0
+file o.mp3 2507 7dc923ab6b56a0fe
+file user.log 65 414c370dbccc5290
+[user-in-8bit-mono]
+init => 0
+cfg MC_CPU 1 0 => 0
+inuser @in/mix8m.raw 8 22050 1 -1 => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 0
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 22050
+get MG_OUTFREQ => 0 22050
+get MG_COUNT_FRAME => 0 1
+get MG_NUM_OF_SAMPLES => 0 576
+track => 0
+get MG_FRAME => 0 15
+close => 0
+end => 0
+file o.mp3 6269 132e5f5c9b1c8339
+file user.log 184 4c5c35921b0c4165
+[user-in-resample]
+init => 0
+cfg MC_CPU 1 0 => 0
+inuser @in/mix.raw 16 37800 2 52920 => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 37800
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 15
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 15
+close => 0
+end => 0
+file o.mp3 6269 bcd930eb095d4773
+file user.log 310 58e715593d606b41
+[user-in-mono-mode]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_ENCODEMODE MC_MODE_MONO 0 => 0
+inuser @in/mix.raw 16 44100 2 52920 => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 0
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5433 b09dba244d66b489
+file user.log 310 333ea5d57dfe3119
+[user-in-24bit]
+init => 0
+cfg MC_CPU 1 0 => 0
+inuser @in/mix.raw 24 44100 2 -1 => 0
+outfile @out/o.mp3 => 0
+detect => 17
+get MG_ENCODEMODE => 11
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 0
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 0
+get MG_NUM_OF_SAMPLES => 0 0
+track => -
+get MG_FRAME => 0 0
+close => -
+end => 0
+[user-in-null]
+init => 0
+cfg MC_CPU 1 0 => 0
+inusernull => 0
+outfile @out/o.mp3 => 0
+detect => 10
+get MG_ENCODEMODE => 11
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 0
+get MG_OUTFREQ => 0 0
+get MG_COUNT_FRAME => 0 0
+get MG_NUM_OF_SAMPLES => 0 0
+track => -
+get MG_FRAME => 0 0
+close => -
+end => 0
+[user-in-empty]
+init => 0
+cfg MC_CPU 1 0 => 0
+inuser @in/empty.raw 16 44100 2 -1 => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 1
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 2
+close => 0
+end => 0
+file o.mp3 835 71c270d3d5d859f9
+file user.log 42 bc33866d1d5d7ba0
+[user-in-frames]
+init => 0
+cfg MC_CPU 1 0 => 0
+inuser @in/mix.raw 16 44100 2 52920 => 0
+outfile @out/o.mp3 => 0
+detect => 0
+frames => 1 after 13
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5433 29c9402522ffd5fd
+file user.log 156 676f7ea37fae935d
+[user-out]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mix.wav => 0
+getout => 0 ""
+outuser @out/o.mp3 => 0
+getout => 0 ""
+detect => 0
+getout => 0 "@in/mix.mp3"
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+close => 0
+end => 0
+file o.mp3 5433 29c9402522ffd5fd
+file user.log 126 3a7c7ca267f69072
+[user-out-vbr]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_VBR 4 0 => 0
+infile @in/mix.wav => 0
+outuser @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5423 39b4db15ebc6d79b
+file user.log 125 e7c19d9ef7592de5
+[user-out-vbrtag]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_VBR 4 0 => 0
+infile @in/mix.wav => 0
+outuservbr @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5423 92f23ae85e8427b7
+file user.log 147 d006f742585730ca
+[user-out-vbrtag-noseek]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_VBR 4 0 => 0
+infile @in/mix.wav => 0
+outuservbr0 @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5423 39b4db15ebc6d79b
+file user.log 139 68b484b739f811e8
+[user-out-vbrtag-cbr]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mix.wav => 0
+outuservbr @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5433 29c9402522ffd5fd
+file user.log 126 3a7c7ca267f69072
+[user-out-lametag]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_WRITELAMETAG 1 0 => 0
+infile @in/mix.wav => 0
+outuservbr @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5850 f42f5ee9f66f9c64
+file user.log 148 7913ad000a5e8c91
+[user-out-notag]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_VBR 4 0 => 0
+cfg MC_WRITEVBRTAG 0 0 => 0
+infile @in/mix.wav => 0
+outuservbr @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5006 2aec352ebf0c449d
+file user.log 125 ee5a6a32345fbedb
+[user-out-wave]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_OUTPUT_FORMAT MC_OUTPUT_RIFF_WAVE 0 => 0
+infile @in/mix.wav => 0
+outuser @out/o.wav => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.wav 5503 15aecb4b84425485
+file user.log 546 7ef134d0e03b1faa
+[user-out-wave-vbrtag]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_VBR 4 0 => 0
+cfg MC_OUTPUT_FORMAT MC_OUTPUT_RIFF_WAVE 0 => 0
+infile @in/mix.wav => 0
+outuservbr @out/o.wav => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.wav 5494 8e09f9accb0bb96b
+file user.log 705 92b37d04b4a446e7
+[user-out-wave-noseek]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_VBR 4 0 => 0
+cfg MC_OUTPUT_FORMAT MC_OUTPUT_RIFF_WAVE 0 => 0
+infile @in/mix.wav => 0
+outuservbr0 @out/o.wav => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.wav 5494 be75592d6f2cf909
+file user.log 565 f1184317b7bc4293
+[user-out-rmp-vbrtag]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_VBR 4 0 => 0
+cfg MC_OUTPUT_FORMAT MC_OUTPUT_RIFF_RMP 0 => 0
+riffinfo 494e414d7469746c6573 => 0
+infile @in/mix.wav => 0
+outuservbr @out/o.rmp => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.rmp 5470 e077703bffa37fff
+file user.log 328 25211db91a930fba
+[user-out-suffix]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mix.wav => 0
+outfile @out/o.wav => 0
+outuservbr @out/o.bin => 0
+getout => 0 "@out/o.wav"
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.bin 5504 5b3c10c306ef3573
+file user.log 698 93df120aa05dcf85
+[user-out-null]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mix.wav => 0
+outusernull => 0
+detect => 10
+get MG_ENCODEMODE => 11
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 0
+get MG_NUM_OF_SAMPLES => 0 0
+track => -
+get MG_FRAME => 0 0
+close => -
+end => 0
+[user-out-null-vbr]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mix.wav => 0
+outusernullvbr => 0
+detect => 10
+get MG_ENCODEMODE => 11
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 0
+get MG_NUM_OF_SAMPLES => 0 0
+track => -
+get MG_FRAME => 0 0
+close => -
+end => 0
+[user-out-fail]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mix.wav => 0
+outuserfail @out/o.mp3 3 => 0
+detect => 0
+frames => 10 after 3
+get MG_FRAME => 0 4
+end => 0
+file o.mp3 1114 55de727009620574
+file user.log 37 580df51297e49807
+[user-out-fail-close]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mix.wav => 0
+outuserfail @out/o.mp3 3 => 0
+detect => 0
+frames => 10 after 3
+get MG_FRAME => 0 4
+close => 0
+end => 0
+file o.mp3 1114 55de727009620574
+file user.log 51 dbb3b15cb4ba734d
+[user-out-fail-track]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_VBR 4 0 => 0
+infile @in/mix.wav => 0
+outuservbrfail @out/o.mp3 5 => 0
+detect => 0
+track => 10
+get MG_FRAME => 0 6
+close => 0
+end => 0
+file o.mp3 2266 2c1f46fd926fca8b
+file user.log 94 3a0543181a5bd805
+[user-out-wave-fail]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_OUTPUT_FORMAT MC_OUTPUT_RIFF_WAVE 0 => 0
+infile @in/mix.wav => 0
+outuserfail @out/o.wav 10 => 0
+detect => 24
+get MG_ENCODEMODE => 11
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 0
+get MG_NUM_OF_SAMPLES => 0 0
+track => -
+get MG_FRAME => 0 0
+close => -
+end => 0
+file o.wav 10 69d307cc20f6ef8d
+file user.log 720 b527f68967bb3335
+[user-out-rmp-fail]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_OUTPUT_FORMAT MC_OUTPUT_RIFF_RMP 0 => 0
+infile @in/mix.wav => 0
+outuservbrfail @out/o.rmp 5 => 0
+detect => 24
+get MG_ENCODEMODE => 11
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 0
+get MG_NUM_OF_SAMPLES => 0 0
+track => -
+get MG_FRAME => 0 0
+close => -
+end => 0
+file o.rmp 5 e4bc4fd9252be94f
+file user.log 195 ecbf6cede052b289
+[user-both]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_VBR 4 0 => 0
+inuser @in/mix.raw 16 44100 2 52920 => 0
+outuservbr @out/o.mp3 => 0
+getin => 0 ""
+getout => 0 ""
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5423 92f23ae85e8427b7
+file user.log 303 310021d2705d710c
+[user-both-frames]
+init => 0
+cfg MC_CPU 1 0 => 0
+inuser @in/mix.raw 16 44100 2 -1 => 0
+outuser @out/o.mp3 => 0
+detect => 0
+frames 4 => 0 after 4
+get MG_FRAME => 0 4
+close => 0
+end => 0
+file o.mp3 1487 203d53e1944bcd2e
+file user.log 111 ca21974ba8fc81cb
+[bench]
+init => 0
+cfg MC_CPU 1 0 => 0
+inbench 16 44100 2 150000 => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 34
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 34
+close => 0
+end => 0
+file o.mp3 14210 ed0caa15bbb2067f
+[bench-mono]
+init => 0
+cfg MC_CPU 1 0 => 0
+inbench 16 22050 1 60000 => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 0
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 22050
+get MG_OUTFREQ => 0 22050
+get MG_COUNT_FRAME => 0 55
+get MG_NUM_OF_SAMPLES => 0 576
+track => 0
+get MG_FRAME => 0 55
+close => 0
+end => 0
+file o.mp3 22987 23ab212a57fd734d
+[bench-default-size]
+init => 0
+cfg MC_CPU 1 0 => 0
+inbench 16 44100 2 -1 => 0
+outbench => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 22970
+get MG_NUM_OF_SAMPLES => 0 1152
+[bench-out]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mix.wav => 0
+outbench => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+[addtag]
+init => 0
+cfg MC_CPU 1 0 => 0
+addtag 5441477469746c65000000000000000000000000000000000000000000000000ff => 0
+infile @in/mix.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5466 74c249f09d46b14c
+[addtag-twice]
+init => 0
+cfg MC_CPU 1 0 => 0
+addtag 414243 => 0
+addtag 44 => 0
+infile @in/mix.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5437 96d35d5feadf3835
+[addtag-vbr]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_VBR 4 0 => 0
+addtag 5441470102030405060708090a0b0c0d0e0f => 0
+infile @in/mix.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5441 8a5e810d644b90af
+[addtag-lametag]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_WRITELAMETAG 1 0 => 0
+addtag 5441470102030405060708090a0b0c0d0e0f => 0
+infile @in/mix.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5868 bb034019709ef883
+[addtag-wave]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_VBR 4 0 => 0
+cfg MC_OUTPUT_FORMAT MC_OUTPUT_RIFF_WAVE 0 => 0
+addtag 5441470102030405060708090a0b0c0d0e0f => 0
+infile @in/mix.wav => 0
+outfile @out/o.wav => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.wav 5494 8e09f9accb0bb96b
+[addtag-rmp]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_VBR 4 0 => 0
+addtag 5441470102030405060708090a0b0c0d0e0f => 0
+infile @in/mix.wav => 0
+outfile @out/o.rmp => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.rmp 5444 31836089a2ac7aaf
+[addtag-empty]
+init => 0
+cfg MC_CPU 1 0 => 0
+addtag - => 11
+infile @in/mix.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5433 29c9402522ffd5fd
+[addtag-user-out]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_VBR 4 0 => 0
+addtag 544147010203 => 0
+infile @in/mix.wav => 0
+outuservbr @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5429 a5bd8a1d95ab6b93
+file user.log 153 f1e5472ff9c8ffa2
+[addtag-freed-by-end]
+init => 0
+cfg MC_CPU 1 0 => 0
+addtag 544147010203 => 0
+end => 0
+infile @in/mix.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5433 29c9402522ffd5fd
+[riffinfo-wave]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_OUTPUT_FORMAT MC_OUTPUT_RIFF_WAVE 0 => 0
+riffinfo 494e414d7469746c6573 => 0
+riffinfo 49415254736f6d656f6e6573 => 0
+infile @in/mix.wav => 0
+outfile @out/o.wav => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.wav 5546 903e77f17ff6cf62
+[riffinfo-odd]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_OUTPUT_FORMAT MC_OUTPUT_RIFF_WAVE 0 => 0
+riffinfo 494e414d7469746c6573 => 0
+riffinfo 49415254736f6d656f6e65 => 0
+infile @in/mix.wav => 0
+outfile @out/o.wav => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.wav 5546 be1c77741a9db2f8
+[riffinfo-rmp]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_OUTPUT_FORMAT MC_OUTPUT_RIFF_RMP 0 => 0
+riffinfo 494e414d7469746c6573 => 0
+riffinfo 49415254 => 0
+infile @in/mix.wav => 0
+outfile @out/o.rmp => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.rmp 5488 6abaa22ac94518c1
+[riffinfo-vbr]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_VBR 4 0 => 0
+riffinfo 494e414d7469746c6573 => 0
+infile @in/mix.wav => 0
+outfile @out/o.wav => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.wav 5520 43b0b757fee705bb
+[riffinfo-short]
+init => 0
+cfg MC_CPU 1 0 => 0
+riffinfo 414243 => 11
+riffinfo - => 11
+infile @in/mix.wav => 0
+outfile @out/o.wav => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.wav 5504 5b3c10c306ef3573
+[riffinfo-mp3]
+init => 0
+cfg MC_CPU 1 0 => 0
+riffinfo 494e414d7469746c6573 => 0
+infile @in/mix.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5433 29c9402522ffd5fd
+[riffinfo-freed-by-end]
+init => 0
+cfg MC_CPU 1 0 => 0
+riffinfo 494e414d7469746c6573 => 0
+end => 0
+infile @in/mix.wav => 0
+outfile @out/o.wav => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.wav 5504 5b3c10c306ef3573
+[riff-suffix-wav]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mix.wav => 0
+outfile @out/o.wav => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.wav 5504 5b3c10c306ef3573
+[riff-suffix-wave]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mix.wav => 0
+outfile @out/o.Wave => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.Wave 5504 5b3c10c306ef3573
+[riff-suffix-rmp]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mix.wav => 0
+outfile @out/o.RMP => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.RMP 5454 606bf39cdba33e6d
+[riff-suffix-raw]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mix.wav => 0
+outfile @out/o.raw => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.raw 5433 29c9402522ffd5fd
+[riff-format-over-suffix]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_OUTPUT_FORMAT MC_OUTPUT_NORMAL 0 => 0
+infile @in/mix.wav => 0
+outfile @out/o.wav => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.wav 5433 29c9402522ffd5fd
+[riff-format-sticks]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mix.wav => 0
+outfile @out/a.wav => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+infile @in/mix.wav => 0
+outfile @out/b.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+file a.wav 5504 5b3c10c306ef3573
+file b.mp3 70 f57446da6e786e3d
+[riff-wave-frames-2]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mix.wav => 0
+outfile @out/o.wav => 0
+detect => 0
+frames 2 => 0 after 2
+close => 0
+end => 0
+file o.wav 814 a9e152590d5a460e
+[riff-wave-frames-3]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mix.wav => 0
+outfile @out/o.wav => 0
+detect => 0
+frames 3 => 0 after 3
+close => 0
+end => 0
+file o.wav 1184 ba3b053bd1eb0332
+[riff-rmp-frames-2]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mix.wav => 0
+outfile @out/o.rmp => 0
+detect => 0
+frames 2 => 0 after 2
+close => 0
+end => 0
+file o.rmp 764 0a15a695b307c1fe
+[riff-rmp-frames-3]
+init => 0
+cfg MC_CPU 1 0 => 0
+riffinfo 494e414d7469746c6573 => 0
+infile @in/mix.wav => 0
+outfile @out/o.rmp => 0
+detect => 0
+frames 3 => 0 after 3
+close => 0
+end => 0
+file o.rmp 1160 3f3bde1842699bb9
+[riff-wave-vbr-empty]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_VBR 4 0 => 0
+infile @in/empty.raw => 0
+outfile @out/o.wav => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 1
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 2
+close => 0
+end => 0
+file o.wav 696 a3fbedd1600a8ce4
+[riff-wave-mono-32k]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_ENCODEMODE MC_MODE_MONO 0 => 0
+cfg MC_OUTFREQ 32000 0 => 0
+cfg MC_BITRATE 64 0 => 0
+infile @in/mix.wav => 0
+outfile @out/o.wav => 0
+detect => 0
+get MG_ENCODEMODE => 0 0
+get MG_BITRATE => 0 64
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 32000
+get MG_COUNT_FRAME => 0 10
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 10
+close => 0
+end => 0
+file o.wav 2950 e18da9daceb5b702
+[format-bad]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_OUTPUT_FORMAT 3 0 => 11
+infile @in/mix.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5433 29c9402522ffd5fd
+[name-derived]
+init => 0
+cfg MC_CPU 1 0 => 0
+copy @in/mix.wav @out/song.wav => 0
+infile @out/song.wav => 0
+getout => 0 ""
+detect => 0
+getout => 0 "@out/song.mp3"
+track => 0
+close => 0
+end => 0
+file song.mp3 5433 29c9402522ffd5fd
+file song.wav 52964 9cdf0ddbaf0bcb97
+[name-derived-rmp]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_OUTPUT_FORMAT MC_OUTPUT_RIFF_RMP 0 => 0
+copy @in/mix.raw @out/song.raw => 0
+infile @out/song.raw => 0
+detect => 0
+getout => 0 "@out/song.rmp"
+track => 0
+close => 0
+end => 0
+file song.raw 52920 7f0ba8673a1c3074
+file song.rmp 5454 606bf39cdba33e6d
+[name-derived-wave]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_OUTPUT_FORMAT MC_OUTPUT_RIFF_WAVE 0 => 0
+copy @in/mix.aiff @out/song.aiff => 0
+infile @out/song.aiff => 0
+detect => 0
+getout => 0 "@out/song.aiff.wav"
+track => 0
+close => 0
+end => 0
+file song.aiff 52974 38ab8bcc776c0f5b
+file song.aiff.wav 5504 5b3c10c306ef3573
+[name-derived-no-suffix]
+init => 0
+cfg MC_CPU 1 0 => 0
+copy @in/mix.wav @out/song => 0
+infile @out/song => 0
+detect => 0
+getout => 0 "@out/song.mp3"
+track => 0
+close => 0
+end => 0
+file song 52964 9cdf0ddbaf0bcb97
+file song.mp3 5433 29c9402522ffd5fd
+[name-derived-long-suffix]
+init => 0
+cfg MC_CPU 1 0 => 0
+copy @in/mix.wav @out/song.wavefile => 0
+infile @out/song.wavefile => 0
+detect => 0
+getout => 0 "@out/song.wavefile.mp3"
+track => 0
+close => 0
+end => 0
+file song.wavefile 52964 9cdf0ddbaf0bcb97
+file song.wavefile.mp3 5433 29c9402522ffd5fd
+[name-derived-libsnd]
+init => 0
+cfg MC_CPU 1 0 => 0
+copy @in/mix.au @out/song.au => 0
+inlibsnd @out/song.au => 0
+detect => 0
+getout => 0 "@out/song.mp3"
+track => 0
+close => 0
+end => 0
+file song.au 52944 7b3f6daf2e087002
+file song.mp3 5433 29c9402522ffd5fd
+[name-derived-sticks]
+init => 0
+cfg MC_CPU 1 0 => 0
+copy @in/mix.wav @out/a.wav => 0
+copy @in/mix.wav @out/b.wav => 0
+infile @out/a.wav => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+infile @out/b.wav => 0
+detect => 0
+getout => 0 "@out/a.mp3"
+file a.mp3 0 cbf29ce484222325
+file a.wav 52964 9cdf0ddbaf0bcb97
+file b.wav 52964 9cdf0ddbaf0bcb97
+[name-limit]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @pad255 => 0
+getin => 0 "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+infile @pad256 => 11
+getin => 0 "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+inlibsnd @pad256 => 11
+outfile @pad255 => 0
+getout => 0 "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+outfile @pad256 => 11
+getout => 0 "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+[name-limit-switches-device]
+init => 0
+cfg MC_CPU 1 0 => 0
+inuser @in/mix.raw 16 44100 2 -1 => 0
+getin => 0 ""
+infile @pad300 => 11
+getin => 0 ""
+outfile @out/o.mp3 => 0
+detect => 13
+get MG_ENCODEMODE => 11
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 0
+get MG_OUTFREQ => 0 0
+get MG_COUNT_FRAME => 0 0
+get MG_NUM_OF_SAMPLES => 0 0
+track => -
+get MG_FRAME => 0 0
+close => -
+end => 0
+[name-stdio]
+init => 0
+cfg MC_CPU 1 0 => 0
+instdin => 0
+getin => 0 "stdin"
+outstdout => 0
+getout => 0 "stdout"
+[frames]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mix.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+frames => 1 after 13
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5433 29c9402522ffd5fd
+[frames-partial]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mix.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+frames 3 => 0 after 3
+get MG_FRAME => 0 3
+close => 0
+end => 0
+file o.mp3 1114 55de727009620574
+[frames-none]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mix.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+close => 0
+end => 0
+file o.mp3 0 cbf29ce484222325
+[two-sessions]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_BITRATE 96 0 => 0
+infile @in/mix.wav => 0
+outfile @out/a.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 96
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/rate96k.wav => 0
+outfile @out/b.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 96000
+get MG_OUTFREQ => 0 48000
+get MG_COUNT_FRAME => 0 10
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 10
+close => 0
+end => 0
+file a.mp3 4075 27d9007e9519787c
+file b.mp3 3840 b0c4157ec354ce4a
+[session-settings-stick]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_BITRATE 96 0 => 0
+infile @in/rate96k.wav => 0
+outfile @out/a.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 96
+get MG_INPFREQ => 0 96000
+get MG_OUTFREQ => 0 48000
+get MG_COUNT_FRAME => 0 10
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 10
+close => 0
+end => 0
+infile @in/mix.wav => 0
+outfile @out/b.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 96
+get MG_INPFREQ => 0 96000
+get MG_OUTFREQ => 0 48000
+get MG_COUNT_FRAME => 0 7
+get MG_NUM_OF_SAMPLES => 0 1152
+file a.mp3 2880 602d64180330dc95
+file b.mp3 0 cbf29ce484222325
+[session-without-init]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mix.raw => 0
+outfile @out/a.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+infile @in/mix.aiff => 0
+outfile @out/b.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 26
+close => 0
+end => 0
+file a.mp3 5433 29c9402522ffd5fd
+file b.mp3 5488 8fc66613d2e5fce9
+[threads-2]
+init => 0
+cfg MC_CPU 2 0 => 0
+infile @in/mix.wav => 0
+outfile @out/o.mp3 => 0
+detect => 0
+track => 0
+close => 0
+end => 0
+file o.mp3 5433 29c9402522ffd5fd
+[threads-2-wave]
+init => 0
+cfg MC_CPU 2 0 => 0
+cfg MC_VBR 4 0 => 0
+riffinfo 494e414d7469746c6573 => 0
+infile @in/mix.wav => 0
+outfile @out/o.wav => 0
+detect => 0
+track => 0
+close => 0
+end => 0
+file o.wav 5520 43b0b757fee705bb
+[stdio-in]
+init => 0
+cfg MC_CPU 1 0 => 0
+instdin => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5433 29c9402522ffd5fd
+[stdio-in-pipe]
+init => 0
+cfg MC_CPU 1 0 => 0
+instdin => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5433 29c9402522ffd5fd
+[stdio-in-empty]
+init => 0
+cfg MC_CPU 1 0 => 0
+instdin => 0
+outfile @out/o.mp3 => 0
+detect => 17
+get MG_ENCODEMODE => 11
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 0
+get MG_OUTFREQ => 0 0
+get MG_COUNT_FRAME => 0 0
+get MG_NUM_OF_SAMPLES => 0 0
+track => -
+get MG_FRAME => 0 0
+close => -
+end => 0
+[stdio-in-aiff]
+init => 0
+cfg MC_CPU 1 0 => 0
+instdin => 0
+outfile @out/o.mp3 => 0
+detect => 17
+get MG_ENCODEMODE => 11
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 0
+get MG_OUTFREQ => 0 0
+get MG_COUNT_FRAME => 0 0
+get MG_NUM_OF_SAMPLES => 0 0
+track => -
+get MG_FRAME => 0 0
+close => -
+end => 0
+[stdio-out]
+init => 0
+cfg MC_CPU 1 0 => 0
+infile @in/mix.wav => 0
+outstdout => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+stdout 5433 29c9402522ffd5fd
+[stdio-out-vbr]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_VBR 4 0 => 0
+infile @in/mix.wav => 0
+outstdout => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+stdout 5423 39b4db15ebc6d79b
+[stdio-out-wave]
+init => 0
+cfg MC_CPU 1 0 => 0
+cfg MC_OUTPUT_FORMAT MC_OUTPUT_RIFF_WAVE 0 => 0
+riffinfo 494e414d7469746c6573 => 0
+infile @in/mix.wav => 0
+outstdout => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+stdout 5503 15aecb4b84425485
+[stdio-both]
+init => 0
+cfg MC_CPU 1 0 => 0
+instdin => 0
+getout => 0 ""
+detect => 0
+getout => 0 "stdin.mp3"
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+close => 0
+end => 0
+stdout 5433 29c9402522ffd5fd
+[stdio-libsnd-wav]
+init => 0
+cfg MC_CPU 1 0 => 0
+inlibsnd - => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5433 29c9402522ffd5fd
+[stdio-libsnd-au]
+init => 0
+cfg MC_CPU 1 0 => 0
+inlibsnd - => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 2
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 44100
+get MG_OUTFREQ => 0 44100
+get MG_COUNT_FRAME => 0 13
+get MG_NUM_OF_SAMPLES => 0 1152
+track => 0
+get MG_FRAME => 0 13
+close => 0
+end => 0
+file o.mp3 5433 29c9402522ffd5fd
+[stdio-libsnd-ulaw]
+init => 0
+cfg MC_CPU 1 0 => 0
+inlibsnd - => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 0
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 8000
+get MG_OUTFREQ => 0 16000
+get MG_COUNT_FRAME => 0 11
+get MG_NUM_OF_SAMPLES => 0 576
+track => 0
+get MG_FRAME => 0 11
+close => 0
+end => 0
+file o.mp3 6336 5add44a850c31cc2
+[stdio-libsnd-svx]
+init => 0
+cfg MC_CPU 1 0 => 0
+inlibsnd - => 0
+outfile @out/o.mp3 => 0
+detect => 0
+get MG_ENCODEMODE => 0 0
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 22050
+get MG_OUTFREQ => 0 22050
+get MG_COUNT_FRAME => 0 14
+get MG_NUM_OF_SAMPLES => 0 576
+track => 0
+get MG_FRAME => 0 14
+close => 0
+end => 0
+file o.mp3 5851 110549b009f89749
+[stdio-libsnd-wav-pipe]
+init => 0
+cfg MC_CPU 1 0 => 0
+inlibsnd - => 0
+outfile @out/o.mp3 => 0
+detect => 17
+get MG_ENCODEMODE => 11
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 0
+get MG_OUTFREQ => 0 0
+get MG_COUNT_FRAME => 0 0
+get MG_NUM_OF_SAMPLES => 0 0
+track => -
+get MG_FRAME => 0 0
+close => -
+end => 0
+[stdio-libsnd-au-pipe]
+init => 0
+cfg MC_CPU 1 0 => 0
+inlibsnd - => 0
+outfile @out/o.mp3 => 0
+detect => 17
+get MG_ENCODEMODE => 11
+get MG_BITRATE => 0 128
+get MG_INPFREQ => 0 0
+get MG_OUTFREQ => 0 0
+get MG_COUNT_FRAME => 0 0
+get MG_NUM_OF_SAMPLES => 0 0
+track => -
+get MG_FRAME => 0 0
+close => -
+end => 0
+[stdio-libsnd-aiff]
+init => 0
+cfg MC_CPU 1 0 => 0
+inlibsnd - => 0
+outfile @out/o.mp3 => 0
+detect => does not return
+[stdio-libsnd-aiff-pipe]
+init => 0
+cfg MC_CPU 1 0 => 0
+inlibsnd - => 0
+outfile @out/o.mp3 => 0
+detect => does not return

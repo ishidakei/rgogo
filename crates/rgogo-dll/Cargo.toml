@@ -1,0 +1,21 @@
+[package]
+name = "rgogo-dll"
+description = "gogo.dll API on top of rgogo-core and rgogo-io"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+# Built as rgogo.dll. A host looks for gogo.dll, so the file is renamed when
+# it is put in place of the original.
+name = "rgogo"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+rgogo-core.workspace = true
+rgogo-io.workspace = true
+
+[features]
+# Enables the tests that compare with the C version. Those tests and the C
+# sources are not included in this repository.
+upstream-compare = []

@@ -1,0 +1,27 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/rgogo-core",
+    "crates/rgogo-io",
+    "crates/rgogo-dll",
+    "crates/rgogo-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "LGPL-2.0-or-later"
+
+[workspace.dependencies]
+rgogo-core = { path = "crates/rgogo-core" }
+rgogo-io = { path = "crates/rgogo-io" }
+
+# Nothing may unwind across the gogo.dll FFI boundary, so every profile aborts.
+[profile.dev]
+panic = "abort"
+opt-level = 1
+
+[profile.release]
+panic = "abort"
+opt-level = 3
+lto = "thin"
